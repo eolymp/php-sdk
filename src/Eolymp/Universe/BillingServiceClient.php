@@ -271,4 +271,71 @@ class BillingServiceClient {
         return call_user_func($this->invoker, "POST", $this->url.$path, $input, ListAvailablePlansOutput::class, $context);
     }
 
+    /**
+     * List addons which the space can add to its subscription.
+     *
+     * An addon is listed only if it upgrades the quota of the space: at least one field of the addon quota is higher
+     * than the current quota of the space.
+     *
+     * @param ListAvailableAddonsInput $input message
+     * @param array $context request parameters
+     *
+     * @return ListAvailableAddonsOutput output message
+     */
+    public function ListAvailableAddons(ListAvailableAddonsInput $input, array $context = [])
+    {
+        $path = "/billing/addons";
+
+        $context['name'] = "eolymp.universe.BillingService/ListAvailableAddons";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "POST", $this->url.$path, $input, ListAvailableAddonsOutput::class, $context);
+    }
+
+    /**
+     * Add an addon to the subscription of the space.
+     *
+     * The addon is charged in full when it is added, whatever part of the billing period is left, and is active at once.
+     *
+     * @param AddAddonInput $input message
+     * @param array $context request parameters
+     *
+     * @return AddAddonOutput output message
+     */
+    public function AddAddon(AddAddonInput $input, array $context = [])
+    {
+        $path = "/billing/addons/".rawurlencode($input->getAddonId());
+
+        // Cleanup URL parameters to avoid any ambiguity
+        $input->setAddonId("");
+
+        $context['name'] = "eolymp.universe.BillingService/AddAddon";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "PUT", $this->url.$path, $input, AddAddonOutput::class, $context);
+    }
+
+    /**
+     * Remove an addon from the subscription of the space.
+     *
+     * The addon stays active until the end of the billing period already paid for and is not renewed.
+     *
+     * @param RemoveAddonInput $input message
+     * @param array $context request parameters
+     *
+     * @return RemoveAddonOutput output message
+     */
+    public function RemoveAddon(RemoveAddonInput $input, array $context = [])
+    {
+        $path = "/billing/addons/".rawurlencode($input->getAddonId());
+
+        // Cleanup URL parameters to avoid any ambiguity
+        $input->setAddonId("");
+
+        $context['name'] = "eolymp.universe.BillingService/RemoveAddon";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "DELETE", $this->url.$path, $input, RemoveAddonOutput::class, $context);
+    }
+
 }

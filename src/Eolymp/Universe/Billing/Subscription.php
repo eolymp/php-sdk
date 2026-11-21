@@ -49,6 +49,12 @@ class Subscription extends \Google\Protobuf\Internal\Message
      */
     protected $seats = 0;
     /**
+     * addons applied on top of the plan
+     *
+     * Generated from protobuf field <code>repeated .eolymp.universe.Addon addons = 13;</code>
+     */
+    private $addons;
+    /**
      * time when subscription was created
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp created_at = 210;</code>
@@ -121,6 +127,8 @@ class Subscription extends \Google\Protobuf\Internal\Message
      *     @type \Eolymp\Universe\Plan $plan
      *     @type \Eolymp\Universe\Plan\Variant $variant
      *     @type int $seats
+     *     @type array<\Eolymp\Universe\Addon>|\Google\Protobuf\Internal\RepeatedField $addons
+     *           addons applied on top of the plan
      *     @type \Google\Protobuf\Timestamp $created_at
      *           time when subscription was created
      *     @type \Google\Protobuf\Timestamp $started_at
@@ -330,6 +338,32 @@ class Subscription extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint32($var);
         $this->seats = $var;
+
+        return $this;
+    }
+
+    /**
+     * addons applied on top of the plan
+     *
+     * Generated from protobuf field <code>repeated .eolymp.universe.Addon addons = 13;</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getAddons()
+    {
+        return $this->addons;
+    }
+
+    /**
+     * addons applied on top of the plan
+     *
+     * Generated from protobuf field <code>repeated .eolymp.universe.Addon addons = 13;</code>
+     * @param array<\Eolymp\Universe\Addon>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setAddons($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Eolymp\Universe\Addon::class);
+        $this->addons = $arr;
 
         return $this;
     }
