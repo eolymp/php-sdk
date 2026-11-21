@@ -18,12 +18,6 @@ class UpdateTestInput extends \Google\Protobuf\Internal\Message
      */
     protected $problem_id = '';
     /**
-     * only names the test in the alternative path, never read as a value
-     *
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     */
-    protected $testset_id = '';
-    /**
      * Generated from protobuf field <code>string test_id = 3;</code>
      */
     protected $test_id = '';
@@ -39,8 +33,6 @@ class UpdateTestInput extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $problem_id
-     *     @type string $testset_id
-     *           only names the test in the alternative path, never read as a value
      *     @type string $test_id
      *     @type \Eolymp\Atlas\Test\Patch $test
      * }
@@ -68,32 +60,6 @@ class UpdateTestInput extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->problem_id = $var;
-
-        return $this;
-    }
-
-    /**
-     * only names the test in the alternative path, never read as a value
-     *
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     * @return string
-     */
-    public function getTestsetId()
-    {
-        return $this->testset_id;
-    }
-
-    /**
-     * only names the test in the alternative path, never read as a value
-     *
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setTestsetId($var)
-    {
-        GPBUtil::checkString($var, True);
-        $this->testset_id = $var;
 
         return $this;
     }

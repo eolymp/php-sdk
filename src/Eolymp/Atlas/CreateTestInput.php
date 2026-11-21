@@ -18,10 +18,6 @@ class CreateTestInput extends \Google\Protobuf\Internal\Message
      */
     protected $problem_id = '';
     /**
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     */
-    protected $testset_id = '';
-    /**
      * Generated from protobuf field <code>.eolymp.atlas.Test test = 3;</code>
      */
     protected $test = null;
@@ -33,7 +29,6 @@ class CreateTestInput extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $problem_id
-     *     @type string $testset_id
      *     @type \Eolymp\Atlas\Test $test
      * }
      */
@@ -60,28 +55,6 @@ class CreateTestInput extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->problem_id = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     * @return string
-     */
-    public function getTestsetId()
-    {
-        return $this->testset_id;
-    }
-
-    /**
-     * Generated from protobuf field <code>string testset_id = 2;</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setTestsetId($var)
-    {
-        GPBUtil::checkString($var, True);
-        $this->testset_id = $var;
 
         return $this;
     }

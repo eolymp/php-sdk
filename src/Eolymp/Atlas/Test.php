@@ -28,7 +28,7 @@ class Test extends \Google\Protobuf\Internal\Message
      */
     protected $testset_id = '';
     /**
-     * Index, a sequential number, of the test within testset.
+     * Position in the problem: tests are numbered 1 to N, by testset and then within it.
      *
      * Generated from protobuf field <code>int32 index = 3;</code>
      */
@@ -99,7 +99,7 @@ class Test extends \Google\Protobuf\Internal\Message
      *     @type string $version_id
      *     @type string $testset_id
      *     @type int $index
-     *           Index, a sequential number, of the test within testset.
+     *           Position in the problem: tests are numbered 1 to N, by testset and then within it.
      *     @type int $status
      *     @type string $status_message
      *           Additional information regarding status
@@ -204,7 +204,7 @@ class Test extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Index, a sequential number, of the test within testset.
+     * Position in the problem: tests are numbered 1 to N, by testset and then within it.
      *
      * Generated from protobuf field <code>int32 index = 3;</code>
      * @return int
@@ -215,7 +215,7 @@ class Test extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Index, a sequential number, of the test within testset.
+     * Position in the problem: tests are numbered 1 to N, by testset and then within it.
      *
      * Generated from protobuf field <code>int32 index = 3;</code>
      * @param int $var

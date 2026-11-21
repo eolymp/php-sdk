@@ -383,11 +383,12 @@ class TestingServiceClient {
     }
 
     /**
-     * CreateTest adds a test to a testset and returns the new test id; the testset is given in the payload
-     * like any other field, and the path carrying it is kept only for callers written against it. Input and
-     * answer are each supplied as a URL, as inline content, or as a generator invocation; generated data is
-     * produced asynchronously, so such a test stays pending until generation and validation succeed, and a
-     * submission arriving earlier triggers the generation inline.
+     * CreateTest adds a test to the testset named in the payload and returns the new test id. The test takes
+     * the index it is given, counted across the whole problem, and the tests from there on move down by one;
+     * without an index it goes to the end of its testset. Input and answer are each supplied as a URL, as
+     * inline content, or as a generator invocation; generated data is produced asynchronously, so such a test
+     * stays pending until generation and validation succeed, and a submission arriving earlier triggers the
+     * generation inline.
      *
      * @param CreateTestInput $input message
      * @param array $context request parameters
@@ -409,7 +410,7 @@ class TestingServiceClient {
 
     /**
      * UpdateTest writes the fields the patch carries and leaves the rest alone. The testset is one of them,
-     * so carrying another one moves the test; the testset in the alternative path is not read. Pointing the
+     * so carrying another one moves the test, and the problem's tests are numbered again. Pointing the
      * input or answer at a generator makes the data regenerate asynchronously, putting the test back into
      * pending status. The example overrides change only what the statement displays, which is what
      * interactive problems need when the stored input and answer are instructions for the interactor rather
@@ -436,9 +437,8 @@ class TestingServiceClient {
     }
 
     /**
-     * DeleteTest removes a single test, leaving its testset in place; the testset in the alternative path is
-     * not needed to find the test. Indices are assigned explicitly rather than derived, so the surviving
-     * tests keep theirs and a gap is left behind.
+     * DeleteTest removes a single test, leaving its testset in place. The tests after it move up by one, so
+     * the problem's tests stay numbered 1 to N.
      *
      * @param DeleteTestInput $input message
      * @param array $context request parameters
