@@ -90,6 +90,12 @@ class Fragment extends \Google\Protobuf\Internal\Message
      */
     protected $allow_feedback = false;
     /**
+     * treated as ARTICLE unless set otherwise
+     *
+     * Generated from protobuf field <code>.eolymp.content.Fragment.Variant variant = 21 [(.eolymp.api.mcp_field_desc) = "how the page is laid out: ARTICLE (default) is a reading page with one text column and a table of contents, SHOW is a show or product page made of full-width sections"];</code>
+     */
+    protected $variant = 0;
+    /**
      * Generated from protobuf field <code>string title = 12;</code>
      */
     protected $title = '';
@@ -137,6 +143,8 @@ class Fragment extends \Google\Protobuf\Internal\Message
      *     @type int $visibility
      *           treated as PUBLIC unless set otherwise
      *     @type bool $allow_feedback
+     *     @type int $variant
+     *           treated as ARTICLE unless set otherwise
      *     @type string $title
      *     @type \Eolymp\Ecm\Content $content
      *     @type \Eolymp\Content\Fragment\Link $link
@@ -494,6 +502,32 @@ class Fragment extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->allow_feedback = $var;
+
+        return $this;
+    }
+
+    /**
+     * treated as ARTICLE unless set otherwise
+     *
+     * Generated from protobuf field <code>.eolymp.content.Fragment.Variant variant = 21 [(.eolymp.api.mcp_field_desc) = "how the page is laid out: ARTICLE (default) is a reading page with one text column and a table of contents, SHOW is a show or product page made of full-width sections"];</code>
+     * @return int
+     */
+    public function getVariant()
+    {
+        return $this->variant;
+    }
+
+    /**
+     * treated as ARTICLE unless set otherwise
+     *
+     * Generated from protobuf field <code>.eolymp.content.Fragment.Variant variant = 21 [(.eolymp.api.mcp_field_desc) = "how the page is laid out: ARTICLE (default) is a reading page with one text column and a table of contents, SHOW is a show or product page made of full-width sections"];</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setVariant($var)
+    {
+        GPBUtil::checkEnum($var, \Eolymp\Content\Fragment\Variant::class);
+        $this->variant = $var;
 
         return $this;
     }

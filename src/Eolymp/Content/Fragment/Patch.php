@@ -52,6 +52,10 @@ class Patch extends \Google\Protobuf\Internal\Message
      */
     protected $allow_feedback = null;
     /**
+     * Generated from protobuf field <code>optional .eolymp.content.Fragment.Variant variant = 21;</code>
+     */
+    protected $variant = null;
+    /**
      * Generated from protobuf field <code>repeated string labels = 100;</code>
      */
     private $labels;
@@ -79,6 +83,7 @@ class Patch extends \Google\Protobuf\Internal\Message
      *     @type string $title
      *     @type int $visibility
      *     @type bool $allow_feedback
+     *     @type int $variant
      *     @type \Eolymp\Ecm\Content $content
      *     @type \Eolymp\Content\Fragment\Link $link
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $labels
@@ -379,6 +384,38 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->allow_feedback = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>optional .eolymp.content.Fragment.Variant variant = 21;</code>
+     * @return int
+     */
+    public function getVariant()
+    {
+        return isset($this->variant) ? $this->variant : 0;
+    }
+
+    public function hasVariant()
+    {
+        return isset($this->variant);
+    }
+
+    public function clearVariant()
+    {
+        unset($this->variant);
+    }
+
+    /**
+     * Generated from protobuf field <code>optional .eolymp.content.Fragment.Variant variant = 21;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setVariant($var)
+    {
+        GPBUtil::checkEnum($var, \Eolymp\Content\Fragment\Variant::class);
+        $this->variant = $var;
 
         return $this;
     }
