@@ -33,12 +33,19 @@ class Dimension
      * Generated from protobuf enum <code>RULE_ID = 3;</code>
      */
     const RULE_ID = 3;
+    /**
+     * when the completion was made, in periods sized to the range (as AggregateEvents' OCCURRED_AT); first dimension only, periods without usage come back as zeroes
+     *
+     * Generated from protobuf enum <code>CREATED_AT = 4;</code>
+     */
+    const CREATED_AT = 4;
 
     private static $valueToName = [
         self::UNKNOWN_DIMENSION => 'UNKNOWN_DIMENSION',
         self::AGENT => 'AGENT',
         self::USER_ID => 'USER_ID',
         self::RULE_ID => 'RULE_ID',
+        self::CREATED_AT => 'CREATED_AT',
     ];
 
     public static function name($value)
