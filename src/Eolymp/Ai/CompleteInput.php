@@ -83,6 +83,14 @@ class CompleteInput extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.eolymp.ai.CompleteInput.Compaction compaction = 16;</code>
      */
     protected $compaction = null;
+    /**
+     * Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
+     * is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
+     * it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
+     *
+     * Generated from protobuf field <code>map<string, string> labels = 17;</code>
+     */
+    private $labels;
 
     /**
      * Constructor.
@@ -110,6 +118,10 @@ class CompleteInput extends \Google\Protobuf\Internal\Message
      *     @type string $output_schema
      *           JSON schema the answer ending a run has to conform to, empty leaves the answer unconstrained
      *     @type \Eolymp\Ai\CompleteInput\Compaction $compaction
+     *     @type array|\Google\Protobuf\Internal\MapField $labels
+     *           Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
+     *           is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
+     *           it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
      * }
      */
     public function __construct($data = NULL) {
@@ -557,6 +569,36 @@ class CompleteInput extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Eolymp\Ai\CompleteInput\Compaction::class);
         $this->compaction = $var;
+
+        return $this;
+    }
+
+    /**
+     * Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
+     * is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
+     * it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
+     *
+     * Generated from protobuf field <code>map<string, string> labels = 17;</code>
+     * @return \Google\Protobuf\Internal\MapField
+     */
+    public function getLabels()
+    {
+        return $this->labels;
+    }
+
+    /**
+     * Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
+     * is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
+     * it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
+     *
+     * Generated from protobuf field <code>map<string, string> labels = 17;</code>
+     * @param array|\Google\Protobuf\Internal\MapField $var
+     * @return $this
+     */
+    public function setLabels($var)
+    {
+        $arr = GPBUtil::checkMapField($var, \Google\Protobuf\Internal\GPBType::STRING, \Google\Protobuf\Internal\GPBType::STRING);
+        $this->labels = $arr;
 
         return $this;
     }
