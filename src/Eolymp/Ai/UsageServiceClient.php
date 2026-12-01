@@ -46,4 +46,24 @@ class UsageServiceClient {
         return call_user_func($this->invoker, "GET", $this->url.$path, $input, AggregateUsageOutput::class, $context);
     }
 
+    /**
+     * DescribeTokenUsage reports how many AI tokens the space has consumed within a period, which is what the AI
+     * token quota is measured against. The period defaults to the subscription's current quota period, or the last
+     * 30 days if the space has no subscription.
+     *
+     * @param DescribeTokenUsageInput $input message
+     * @param array $context request parameters
+     *
+     * @return DescribeTokenUsageOutput output message
+     */
+    public function DescribeTokenUsage(DescribeTokenUsageInput $input, array $context = [])
+    {
+        $path = "/usage/tokens";
+
+        $context['name'] = "eolymp.ai.UsageService/DescribeTokenUsage";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "GET", $this->url.$path, $input, DescribeTokenUsageOutput::class, $context);
+    }
+
 }
