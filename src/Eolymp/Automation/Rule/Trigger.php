@@ -111,6 +111,12 @@ class Trigger
      * Generated from protobuf enum <code>FRAGMENT_CHANGED = 20;</code>
      */
     const FRAGMENT_CHANGED = 20;
+    /**
+     * a problem editorial has been created or updated
+     *
+     * Generated from protobuf enum <code>EDITORIAL_CHANGED = 21;</code>
+     */
+    const EDITORIAL_CHANGED = 21;
 
     private static $valueToName = [
         self::UNKNOWN_TRIGGER => 'UNKNOWN_TRIGGER',
@@ -134,6 +140,7 @@ class Trigger
         self::PROBLEM_ACTION => 'PROBLEM_ACTION',
         self::POST_CHANGED => 'POST_CHANGED',
         self::FRAGMENT_CHANGED => 'FRAGMENT_CHANGED',
+        self::EDITORIAL_CHANGED => 'EDITORIAL_CHANGED',
     ];
 
     public static function name($value)
