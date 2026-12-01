@@ -39,6 +39,12 @@ class Dimension
      * Generated from protobuf enum <code>CREATED_AT = 4;</code>
      */
     const CREATED_AT = 4;
+    /**
+     * the `feature` label: copilot, automation, anticheat, discord, coach; empty for anything else
+     *
+     * Generated from protobuf enum <code>FEATURE = 5;</code>
+     */
+    const FEATURE = 5;
 
     private static $valueToName = [
         self::UNKNOWN_DIMENSION => 'UNKNOWN_DIMENSION',
@@ -46,6 +52,7 @@ class Dimension
         self::USER_ID => 'USER_ID',
         self::RULE_ID => 'RULE_ID',
         self::CREATED_AT => 'CREATED_AT',
+        self::FEATURE => 'FEATURE',
     ];
 
     public static function name($value)
