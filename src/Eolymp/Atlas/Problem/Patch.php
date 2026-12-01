@@ -44,11 +44,17 @@ class Patch extends \Google\Protobuf\Internal\Message
      */
     protected $type = null;
     /**
-     * contest-measured difficulty rating, 0 goes back to the estimate
+     * measured unless difficulty_rating_estimated says otherwise
      *
      * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
      */
     protected $difficulty_rating = null;
+    /**
+     * marks difficulty_rating as an estimate rather than a measurement
+     *
+     * Generated from protobuf field <code>optional bool difficulty_rating_estimated = 25;</code>
+     */
+    protected $difficulty_rating_estimated = null;
 
     /**
      * Constructor.
@@ -65,7 +71,9 @@ class Patch extends \Google\Protobuf\Internal\Message
      *           clears the topics, which an empty list cannot express
      *     @type int $type
      *     @type int $difficulty_rating
-     *           contest-measured difficulty rating, 0 goes back to the estimate
+     *           measured unless difficulty_rating_estimated says otherwise
+     *     @type bool $difficulty_rating_estimated
+     *           marks difficulty_rating as an estimate rather than a measurement
      * }
      */
     public function __construct($data = NULL) {
@@ -292,7 +300,7 @@ class Patch extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * contest-measured difficulty rating, 0 goes back to the estimate
+     * measured unless difficulty_rating_estimated says otherwise
      *
      * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
      * @return int
@@ -313,7 +321,7 @@ class Patch extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * contest-measured difficulty rating, 0 goes back to the estimate
+     * measured unless difficulty_rating_estimated says otherwise
      *
      * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
      * @param int $var
@@ -323,6 +331,42 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint32($var);
         $this->difficulty_rating = $var;
+
+        return $this;
+    }
+
+    /**
+     * marks difficulty_rating as an estimate rather than a measurement
+     *
+     * Generated from protobuf field <code>optional bool difficulty_rating_estimated = 25;</code>
+     * @return bool
+     */
+    public function getDifficultyRatingEstimated()
+    {
+        return isset($this->difficulty_rating_estimated) ? $this->difficulty_rating_estimated : false;
+    }
+
+    public function hasDifficultyRatingEstimated()
+    {
+        return isset($this->difficulty_rating_estimated);
+    }
+
+    public function clearDifficultyRatingEstimated()
+    {
+        unset($this->difficulty_rating_estimated);
+    }
+
+    /**
+     * marks difficulty_rating as an estimate rather than a measurement
+     *
+     * Generated from protobuf field <code>optional bool difficulty_rating_estimated = 25;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setDifficultyRatingEstimated($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->difficulty_rating_estimated = $var;
 
         return $this;
     }
