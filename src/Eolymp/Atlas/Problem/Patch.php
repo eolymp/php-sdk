@@ -43,6 +43,12 @@ class Patch extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional .eolymp.atlas.Problem.Type type = 23;</code>
      */
     protected $type = null;
+    /**
+     * contest-measured difficulty rating, 0 goes back to the estimate
+     *
+     * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
+     */
+    protected $difficulty_rating = null;
 
     /**
      * Constructor.
@@ -58,6 +64,8 @@ class Patch extends \Google\Protobuf\Internal\Message
      *     @type bool $unset_topics
      *           clears the topics, which an empty list cannot express
      *     @type int $type
+     *     @type int $difficulty_rating
+     *           contest-measured difficulty rating, 0 goes back to the estimate
      * }
      */
     public function __construct($data = NULL) {
@@ -279,6 +287,42 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Eolymp\Atlas\Problem\Type::class);
         $this->type = $var;
+
+        return $this;
+    }
+
+    /**
+     * contest-measured difficulty rating, 0 goes back to the estimate
+     *
+     * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
+     * @return int
+     */
+    public function getDifficultyRating()
+    {
+        return isset($this->difficulty_rating) ? $this->difficulty_rating : 0;
+    }
+
+    public function hasDifficultyRating()
+    {
+        return isset($this->difficulty_rating);
+    }
+
+    public function clearDifficultyRating()
+    {
+        unset($this->difficulty_rating);
+    }
+
+    /**
+     * contest-measured difficulty rating, 0 goes back to the estimate
+     *
+     * Generated from protobuf field <code>optional uint32 difficulty_rating = 24;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setDifficultyRating($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->difficulty_rating = $var;
 
         return $this;
     }

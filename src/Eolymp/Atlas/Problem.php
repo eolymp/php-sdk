@@ -152,6 +152,20 @@ class Problem extends \Google\Protobuf\Internal\Message
      */
     protected $difficulty = 0;
     /**
+     * Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
+     * time. Measured from rated contests where the problem was used, otherwise estimated from `difficulty`.
+     * 0 when the problem has neither.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 24 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $difficulty_rating = 0;
+    /**
+     * The difficulty rating is estimated from `difficulty`, not measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 25 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $difficulty_rating_estimated = false;
+    /**
      * Generated from protobuf field <code>repeated .eolymp.atlas.Problem.Example examples = 60 [(.eolymp.api.read_only) = true];</code>
      */
     private $examples;
@@ -207,6 +221,12 @@ class Problem extends \Google\Protobuf\Internal\Message
      *           How members rated the problem.
      *     @type int $difficulty
      *           Difficulty from 0 (very easy) to 5 (very hard)
+     *     @type int $difficulty_rating
+     *           Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
+     *           time. Measured from rated contests where the problem was used, otherwise estimated from `difficulty`.
+     *           0 when the problem has neither.
+     *     @type bool $difficulty_rating_estimated
+     *           The difficulty rating is estimated from `difficulty`, not measured from contest results.
      *     @type array<\Eolymp\Atlas\Problem\Example>|\Google\Protobuf\Internal\RepeatedField $examples
      * }
      */
@@ -853,6 +873,62 @@ class Problem extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint32($var);
         $this->difficulty = $var;
+
+        return $this;
+    }
+
+    /**
+     * Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
+     * time. Measured from rated contests where the problem was used, otherwise estimated from `difficulty`.
+     * 0 when the problem has neither.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 24 [(.eolymp.api.read_only) = true];</code>
+     * @return int
+     */
+    public function getDifficultyRating()
+    {
+        return $this->difficulty_rating;
+    }
+
+    /**
+     * Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
+     * time. Measured from rated contests where the problem was used, otherwise estimated from `difficulty`.
+     * 0 when the problem has neither.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 24 [(.eolymp.api.read_only) = true];</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setDifficultyRating($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->difficulty_rating = $var;
+
+        return $this;
+    }
+
+    /**
+     * The difficulty rating is estimated from `difficulty`, not measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 25 [(.eolymp.api.read_only) = true];</code>
+     * @return bool
+     */
+    public function getDifficultyRatingEstimated()
+    {
+        return $this->difficulty_rating_estimated;
+    }
+
+    /**
+     * The difficulty rating is estimated from `difficulty`, not measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 25 [(.eolymp.api.read_only) = true];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setDifficultyRatingEstimated($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->difficulty_rating_estimated = $var;
 
         return $this;
     }
