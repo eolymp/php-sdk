@@ -21,6 +21,10 @@ class ListContestsOutput extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>int32 total = 2;</code>
      */
     protected $total = 0;
+    /**
+     * Generated from protobuf field <code>string next_page_cursor = 3;</code>
+     */
+    protected $next_page_cursor = '';
 
     /**
      * Constructor.
@@ -30,6 +34,7 @@ class ListContestsOutput extends \Google\Protobuf\Internal\Message
      *
      *     @type array<\Eolymp\Judge\Contest>|\Google\Protobuf\Internal\RepeatedField $items
      *     @type int $total
+     *     @type string $next_page_cursor
      * }
      */
     public function __construct($data = NULL) {
@@ -77,6 +82,28 @@ class ListContestsOutput extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt32($var);
         $this->total = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>string next_page_cursor = 3;</code>
+     * @return string
+     */
+    public function getNextPageCursor()
+    {
+        return $this->next_page_cursor;
+    }
+
+    /**
+     * Generated from protobuf field <code>string next_page_cursor = 3;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setNextPageCursor($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->next_page_cursor = $var;
 
         return $this;
     }
