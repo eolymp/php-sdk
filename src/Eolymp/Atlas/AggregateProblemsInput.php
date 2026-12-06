@@ -14,7 +14,11 @@ use Google\Protobuf\Internal\GPBUtil;
 class AggregateProblemsInput extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 1;</code>
+     * Generated from protobuf field <code>.eolymp.atlas.AggregateProblemsInput.Metric metric = 1;</code>
+     */
+    protected $metric = 0;
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 2;</code>
      */
     private $group_by;
     /**
@@ -28,6 +32,7 @@ class AggregateProblemsInput extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
+     *     @type int $metric
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $group_by
      *     @type \Eolymp\Atlas\ListProblemsInput\Filter $filters
      * }
@@ -38,7 +43,29 @@ class AggregateProblemsInput extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 1;</code>
+     * Generated from protobuf field <code>.eolymp.atlas.AggregateProblemsInput.Metric metric = 1;</code>
+     * @return int
+     */
+    public function getMetric()
+    {
+        return $this->metric;
+    }
+
+    /**
+     * Generated from protobuf field <code>.eolymp.atlas.AggregateProblemsInput.Metric metric = 1;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setMetric($var)
+    {
+        GPBUtil::checkEnum($var, \Eolymp\Atlas\AggregateProblemsInput\Metric::class);
+        $this->metric = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 2;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
      */
     public function getGroupBy()
@@ -47,7 +74,7 @@ class AggregateProblemsInput extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 1;</code>
+     * Generated from protobuf field <code>repeated .eolymp.atlas.AggregateProblemsInput.Dimension group_by = 2;</code>
      * @param array<int>|\Google\Protobuf\Internal\RepeatedField $var
      * @return $this
      */

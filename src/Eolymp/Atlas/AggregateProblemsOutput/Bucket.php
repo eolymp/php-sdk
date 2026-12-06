@@ -14,15 +14,13 @@ use Google\Protobuf\Internal\GPBUtil;
 class Bucket extends \Google\Protobuf\Internal\Message
 {
     /**
-     * one value per group_by dimension, in the same order
-     *
      * Generated from protobuf field <code>repeated string dimensions = 2;</code>
      */
     private $dimensions;
     /**
-     * Generated from protobuf field <code>uint32 problem_count = 10;</code>
+     * Generated from protobuf field <code>uint32 count = 10;</code>
      */
-    protected $problem_count = 0;
+    protected $count = 0;
 
     /**
      * Constructor.
@@ -31,8 +29,7 @@ class Bucket extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $dimensions
-     *           one value per group_by dimension, in the same order
-     *     @type int $problem_count
+     *     @type int $count
      * }
      */
     public function __construct($data = NULL) {
@@ -41,8 +38,6 @@ class Bucket extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * one value per group_by dimension, in the same order
-     *
      * Generated from protobuf field <code>repeated string dimensions = 2;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
      */
@@ -52,8 +47,6 @@ class Bucket extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * one value per group_by dimension, in the same order
-     *
      * Generated from protobuf field <code>repeated string dimensions = 2;</code>
      * @param array<string>|\Google\Protobuf\Internal\RepeatedField $var
      * @return $this
@@ -67,23 +60,23 @@ class Bucket extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>uint32 problem_count = 10;</code>
+     * Generated from protobuf field <code>uint32 count = 10;</code>
      * @return int
      */
-    public function getProblemCount()
+    public function getCount()
     {
-        return $this->problem_count;
+        return $this->count;
     }
 
     /**
-     * Generated from protobuf field <code>uint32 problem_count = 10;</code>
+     * Generated from protobuf field <code>uint32 count = 10;</code>
      * @param int $var
      * @return $this
      */
-    public function setProblemCount($var)
+    public function setCount($var)
     {
         GPBUtil::checkUint32($var);
-        $this->problem_count = $var;
+        $this->count = $var;
 
         return $this;
     }
