@@ -144,6 +144,26 @@ class ProblemServiceClient {
     }
 
     /**
+     * AggregateProblems counts the problems ListProblems would return for the same filters, per group, in one call:
+     * how many problems sit at each difficulty, for example. A problem with no value for a dimension falls into the
+     * group with an empty value.
+     *
+     * @param AggregateProblemsInput $input message
+     * @param array $context request parameters
+     *
+     * @return AggregateProblemsOutput output message
+     */
+    public function AggregateProblems(AggregateProblemsInput $input, array $context = [])
+    {
+        $path = "/problems:aggregate";
+
+        $context['name'] = "eolymp.atlas.ProblemService/AggregateProblems";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "GET", $this->url.$path, $input, AggregateProblemsOutput::class, $context);
+    }
+
+    /**
      * SyncProblem pulls an imported problem from its origin again, so it applies only to problems which were
      * created with an origin. The pulled copy replaces the local one: modifications made to the problem in this
      * space are overwritten and cannot be recovered afterwards.
