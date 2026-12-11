@@ -92,6 +92,10 @@ class Filter extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionID member_id = 107;</code>
      */
     private $member_id;
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionInt difficulty_rating = 108;</code>
+     */
+    private $difficulty_rating;
 
     /**
      * Constructor.
@@ -121,6 +125,7 @@ class Filter extends \Google\Protobuf\Internal\Message
      *     @type array<\Eolymp\Wellknown\ExpressionEnum>|\Google\Protobuf\Internal\RepeatedField $region
      *     @type array<\Eolymp\Wellknown\ExpressionString>|\Google\Protobuf\Internal\RepeatedField $city
      *     @type array<\Eolymp\Wellknown\ExpressionID>|\Google\Protobuf\Internal\RepeatedField $member_id
+     *     @type array<\Eolymp\Wellknown\ExpressionInt>|\Google\Protobuf\Internal\RepeatedField $difficulty_rating
      * }
      */
     public function __construct($data = NULL) {
@@ -522,6 +527,28 @@ class Filter extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Eolymp\Wellknown\ExpressionID::class);
         $this->member_id = $arr;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionInt difficulty_rating = 108;</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getDifficultyRating()
+    {
+        return $this->difficulty_rating;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionInt difficulty_rating = 108;</code>
+     * @param array<\Eolymp\Wellknown\ExpressionInt>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setDifficultyRating($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Eolymp\Wellknown\ExpressionInt::class);
+        $this->difficulty_rating = $arr;
 
         return $this;
     }

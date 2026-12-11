@@ -205,6 +205,20 @@ class Contest extends \Google\Protobuf\Internal\Message
      */
     protected $participant_count_hidden = false;
     /**
+     * Difficulty on the contest rating scale: a contestant with this rating is expected to solve half of the problems.
+     * 0 when the contest is not finished, or too few of its problems are rated from results. Once it is set,
+     * `classification.difficulty` follows it and can't be changed.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 64 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $difficulty_rating = 0;
+    /**
+     * Some of the contest's problems don't have a rating measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 65 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $difficulty_rating_estimated = false;
+    /**
      * Date and time until contest is displayed in Featured contests
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp featured_until = 50;</code>
@@ -353,6 +367,12 @@ class Contest extends \Google\Protobuf\Internal\Message
      *     @type int $participant_count
      *           Number of participants in the contest.
      *     @type bool $participant_count_hidden
+     *     @type int $difficulty_rating
+     *           Difficulty on the contest rating scale: a contestant with this rating is expected to solve half of the problems.
+     *           0 when the contest is not finished, or too few of its problems are rated from results. Once it is set,
+     *           `classification.difficulty` follows it and can't be changed.
+     *     @type bool $difficulty_rating_estimated
+     *           Some of the contest's problems don't have a rating measured from contest results.
      *     @type \Google\Protobuf\Timestamp $featured_until
      *           Date and time until contest is displayed in Featured contests
      *     @type string $printer_id
@@ -1242,6 +1262,62 @@ class Contest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->participant_count_hidden = $var;
+
+        return $this;
+    }
+
+    /**
+     * Difficulty on the contest rating scale: a contestant with this rating is expected to solve half of the problems.
+     * 0 when the contest is not finished, or too few of its problems are rated from results. Once it is set,
+     * `classification.difficulty` follows it and can't be changed.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 64 [(.eolymp.api.read_only) = true];</code>
+     * @return int
+     */
+    public function getDifficultyRating()
+    {
+        return $this->difficulty_rating;
+    }
+
+    /**
+     * Difficulty on the contest rating scale: a contestant with this rating is expected to solve half of the problems.
+     * 0 when the contest is not finished, or too few of its problems are rated from results. Once it is set,
+     * `classification.difficulty` follows it and can't be changed.
+     *
+     * Generated from protobuf field <code>uint32 difficulty_rating = 64 [(.eolymp.api.read_only) = true];</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setDifficultyRating($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->difficulty_rating = $var;
+
+        return $this;
+    }
+
+    /**
+     * Some of the contest's problems don't have a rating measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 65 [(.eolymp.api.read_only) = true];</code>
+     * @return bool
+     */
+    public function getDifficultyRatingEstimated()
+    {
+        return $this->difficulty_rating_estimated;
+    }
+
+    /**
+     * Some of the contest's problems don't have a rating measured from contest results.
+     *
+     * Generated from protobuf field <code>bool difficulty_rating_estimated = 65 [(.eolymp.api.read_only) = true];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setDifficultyRatingEstimated($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->difficulty_rating_estimated = $var;
 
         return $this;
     }
