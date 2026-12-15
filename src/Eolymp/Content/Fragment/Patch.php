@@ -56,6 +56,10 @@ class Patch extends \Google\Protobuf\Internal\Message
      */
     protected $variant = null;
     /**
+     * Generated from protobuf field <code>optional bool navigation = 22;</code>
+     */
+    protected $navigation = null;
+    /**
      * Generated from protobuf field <code>repeated string labels = 100;</code>
      */
     private $labels;
@@ -84,6 +88,7 @@ class Patch extends \Google\Protobuf\Internal\Message
      *     @type int $visibility
      *     @type bool $allow_feedback
      *     @type int $variant
+     *     @type bool $navigation
      *     @type \Eolymp\Ecm\Content $content
      *     @type \Eolymp\Content\Fragment\Link $link
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $labels
@@ -416,6 +421,38 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Eolymp\Content\Fragment\Variant::class);
         $this->variant = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>optional bool navigation = 22;</code>
+     * @return bool
+     */
+    public function getNavigation()
+    {
+        return isset($this->navigation) ? $this->navigation : false;
+    }
+
+    public function hasNavigation()
+    {
+        return isset($this->navigation);
+    }
+
+    public function clearNavigation()
+    {
+        unset($this->navigation);
+    }
+
+    /**
+     * Generated from protobuf field <code>optional bool navigation = 22;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setNavigation($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->navigation = $var;
 
         return $this;
     }

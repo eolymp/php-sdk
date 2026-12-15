@@ -96,6 +96,10 @@ class Fragment extends \Google\Protobuf\Internal\Message
      */
     protected $variant = 0;
     /**
+     * Generated from protobuf field <code>bool navigation = 22 [(.eolymp.api.mcp_field_desc) = "the fragment is an item of the space\'s navigation menu, labelled by its title and ordered by its position; a PUBLIC fragment at the root is a top-level item, one right under such an item is listed in its submenu, and deeper ones are not shown"];</code>
+     */
+    protected $navigation = false;
+    /**
      * Generated from protobuf field <code>string title = 12;</code>
      */
     protected $title = '';
@@ -145,6 +149,7 @@ class Fragment extends \Google\Protobuf\Internal\Message
      *     @type bool $allow_feedback
      *     @type int $variant
      *           treated as ARTICLE unless set otherwise
+     *     @type bool $navigation
      *     @type string $title
      *     @type \Eolymp\Ecm\Content $content
      *     @type \Eolymp\Content\Fragment\Link $link
@@ -528,6 +533,28 @@ class Fragment extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Eolymp\Content\Fragment\Variant::class);
         $this->variant = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>bool navigation = 22 [(.eolymp.api.mcp_field_desc) = "the fragment is an item of the space\'s navigation menu, labelled by its title and ordered by its position; a PUBLIC fragment at the root is a top-level item, one right under such an item is listed in its submenu, and deeper ones are not shown"];</code>
+     * @return bool
+     */
+    public function getNavigation()
+    {
+        return $this->navigation;
+    }
+
+    /**
+     * Generated from protobuf field <code>bool navigation = 22 [(.eolymp.api.mcp_field_desc) = "the fragment is an item of the space\'s navigation menu, labelled by its title and ordered by its position; a PUBLIC fragment at the root is a top-level item, one right under such an item is listed in its submenu, and deeper ones are not shown"];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setNavigation($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->navigation = $var;
 
         return $this;
     }
