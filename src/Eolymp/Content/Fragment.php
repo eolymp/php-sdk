@@ -115,6 +115,12 @@ class Fragment extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated string labels = 100;</code>
      */
     private $labels;
+    /**
+     * the opening paragraph, generated automatically from the content
+     *
+     * Generated from protobuf field <code>.eolymp.ecm.Node intro = 110 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $intro = null;
     protected $kind;
 
     /**
@@ -156,6 +162,8 @@ class Fragment extends \Google\Protobuf\Internal\Message
      *     @type \Google\Protobuf\Timestamp $created_at
      *     @type \Google\Protobuf\Timestamp $updated_at
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $labels
+     *     @type \Eolymp\Ecm\Node $intro
+     *           the opening paragraph, generated automatically from the content
      * }
      */
     public function __construct($data = NULL) {
@@ -717,6 +725,42 @@ class Fragment extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
         $this->labels = $arr;
+
+        return $this;
+    }
+
+    /**
+     * the opening paragraph, generated automatically from the content
+     *
+     * Generated from protobuf field <code>.eolymp.ecm.Node intro = 110 [(.eolymp.api.read_only) = true];</code>
+     * @return \Eolymp\Ecm\Node|null
+     */
+    public function getIntro()
+    {
+        return $this->intro;
+    }
+
+    public function hasIntro()
+    {
+        return isset($this->intro);
+    }
+
+    public function clearIntro()
+    {
+        unset($this->intro);
+    }
+
+    /**
+     * the opening paragraph, generated automatically from the content
+     *
+     * Generated from protobuf field <code>.eolymp.ecm.Node intro = 110 [(.eolymp.api.read_only) = true];</code>
+     * @param \Eolymp\Ecm\Node $var
+     * @return $this
+     */
+    public function setIntro($var)
+    {
+        GPBUtil::checkMessage($var, \Eolymp\Ecm\Node::class);
+        $this->intro = $var;
 
         return $this;
     }

@@ -23,11 +23,18 @@ class Field
      * Generated from protobuf enum <code>CONTENT_VALUE = 2;</code>
      */
     const CONTENT_VALUE = 2;
+    /**
+     * include the opening paragraph of the content in ECM
+     *
+     * Generated from protobuf enum <code>INTRO = 3;</code>
+     */
+    const INTRO = 3;
 
     private static $valueToName = [
         self::UNKNOWN_EXTRA => 'UNKNOWN_EXTRA',
         self::CONTENT_RENDER => 'CONTENT_RENDER',
         self::CONTENT_VALUE => 'CONTENT_VALUE',
+        self::INTRO => 'INTRO',
     ];
 
     public static function name($value)
