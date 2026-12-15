@@ -117,6 +117,12 @@ class Trigger
      * Generated from protobuf enum <code>EDITORIAL_CHANGED = 21;</code>
      */
     const EDITORIAL_CHANGED = 21;
+    /**
+     * a store order has been placed or updated, eg. paid, shipped or refunded
+     *
+     * Generated from protobuf enum <code>ORDER_CHANGED = 22;</code>
+     */
+    const ORDER_CHANGED = 22;
 
     private static $valueToName = [
         self::UNKNOWN_TRIGGER => 'UNKNOWN_TRIGGER',
@@ -141,6 +147,7 @@ class Trigger
         self::POST_CHANGED => 'POST_CHANGED',
         self::FRAGMENT_CHANGED => 'FRAGMENT_CHANGED',
         self::EDITORIAL_CHANGED => 'EDITORIAL_CHANGED',
+        self::ORDER_CHANGED => 'ORDER_CHANGED',
     ];
 
     public static function name($value)
