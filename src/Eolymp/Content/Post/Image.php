@@ -29,6 +29,12 @@ class Image extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated string class = 4;</code>
      */
     private $class;
+    /**
+     * version of the picture for the dark theme, empty when there is none
+     *
+     * Generated from protobuf field <code>string src_dark = 5;</code>
+     */
+    protected $src_dark = '';
 
     /**
      * Constructor.
@@ -40,6 +46,8 @@ class Image extends \Google\Protobuf\Internal\Message
      *     @type int $width
      *     @type int $height
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $class
+     *     @type string $src_dark
+     *           version of the picture for the dark theme, empty when there is none
      * }
      */
     public function __construct($data = NULL) {
@@ -131,6 +139,32 @@ class Image extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::STRING);
         $this->class = $arr;
+
+        return $this;
+    }
+
+    /**
+     * version of the picture for the dark theme, empty when there is none
+     *
+     * Generated from protobuf field <code>string src_dark = 5;</code>
+     * @return string
+     */
+    public function getSrcDark()
+    {
+        return $this->src_dark;
+    }
+
+    /**
+     * version of the picture for the dark theme, empty when there is none
+     *
+     * Generated from protobuf field <code>string src_dark = 5;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setSrcDark($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->src_dark = $var;
 
         return $this;
     }
