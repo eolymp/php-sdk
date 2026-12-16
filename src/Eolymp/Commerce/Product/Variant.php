@@ -48,6 +48,12 @@ class Variant extends \Google\Protobuf\Internal\Message
      */
     protected $out_of_stock = false;
     /**
+     * read-only, true if the variant has no stock left and ships once it is restocked
+     *
+     * Generated from protobuf field <code>bool backorder = 35;</code>
+     */
+    protected $backorder = false;
+    /**
      * read-only, maximum quantity allowed in shopping cart
      *
      * Generated from protobuf field <code>int32 max_quantity = 34;</code>
@@ -75,6 +81,8 @@ class Variant extends \Google\Protobuf\Internal\Message
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $images
      *     @type bool $out_of_stock
      *           read-only, true if the variant is not available for order
+     *     @type bool $backorder
+     *           read-only, true if the variant has no stock left and ships once it is restocked
      *     @type int $max_quantity
      *           read-only, maximum quantity allowed in shopping cart
      *     @type int $available_quantity
@@ -244,6 +252,32 @@ class Variant extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->out_of_stock = $var;
+
+        return $this;
+    }
+
+    /**
+     * read-only, true if the variant has no stock left and ships once it is restocked
+     *
+     * Generated from protobuf field <code>bool backorder = 35;</code>
+     * @return bool
+     */
+    public function getBackorder()
+    {
+        return $this->backorder;
+    }
+
+    /**
+     * read-only, true if the variant has no stock left and ships once it is restocked
+     *
+     * Generated from protobuf field <code>bool backorder = 35;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setBackorder($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->backorder = $var;
 
         return $this;
     }
