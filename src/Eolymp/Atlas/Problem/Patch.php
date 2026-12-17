@@ -55,6 +55,12 @@ class Patch extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional bool difficulty_rating_estimated = 25;</code>
      */
     protected $difficulty_rating_estimated = null;
+    /**
+     * zero clears the day
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     */
+    protected $featured_on = null;
 
     /**
      * Constructor.
@@ -74,6 +80,8 @@ class Patch extends \Google\Protobuf\Internal\Message
      *           measured unless difficulty_rating_estimated says otherwise
      *     @type bool $difficulty_rating_estimated
      *           marks difficulty_rating as an estimate rather than a measurement
+     *     @type \Google\Protobuf\Timestamp $featured_on
+     *           zero clears the day
      * }
      */
     public function __construct($data = NULL) {
@@ -367,6 +375,42 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->difficulty_rating_estimated = $var;
+
+        return $this;
+    }
+
+    /**
+     * zero clears the day
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     * @return \Google\Protobuf\Timestamp|null
+     */
+    public function getFeaturedOn()
+    {
+        return $this->featured_on;
+    }
+
+    public function hasFeaturedOn()
+    {
+        return isset($this->featured_on);
+    }
+
+    public function clearFeaturedOn()
+    {
+        unset($this->featured_on);
+    }
+
+    /**
+     * zero clears the day
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     * @param \Google\Protobuf\Timestamp $var
+     * @return $this
+     */
+    public function setFeaturedOn($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
+        $this->featured_on = $var;
 
         return $this;
     }

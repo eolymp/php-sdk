@@ -166,6 +166,12 @@ class Problem extends \Google\Protobuf\Internal\Message
      */
     protected $difficulty_rating_estimated = false;
     /**
+     * Day, as midnight UTC, on which this is the space's problem of the day. A day takes one problem.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     */
+    protected $featured_on = null;
+    /**
      * Generated from protobuf field <code>repeated .eolymp.atlas.Problem.Example examples = 60 [(.eolymp.api.read_only) = true];</code>
      */
     private $examples;
@@ -227,6 +233,8 @@ class Problem extends \Google\Protobuf\Internal\Message
      *           0 when the problem has neither.
      *     @type bool $difficulty_rating_estimated
      *           The difficulty rating is estimated from `difficulty`, not measured from contest results.
+     *     @type \Google\Protobuf\Timestamp $featured_on
+     *           Day, as midnight UTC, on which this is the space's problem of the day. A day takes one problem.
      *     @type array<\Eolymp\Atlas\Problem\Example>|\Google\Protobuf\Internal\RepeatedField $examples
      * }
      */
@@ -929,6 +937,42 @@ class Problem extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->difficulty_rating_estimated = $var;
+
+        return $this;
+    }
+
+    /**
+     * Day, as midnight UTC, on which this is the space's problem of the day. A day takes one problem.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     * @return \Google\Protobuf\Timestamp|null
+     */
+    public function getFeaturedOn()
+    {
+        return $this->featured_on;
+    }
+
+    public function hasFeaturedOn()
+    {
+        return isset($this->featured_on);
+    }
+
+    public function clearFeaturedOn()
+    {
+        unset($this->featured_on);
+    }
+
+    /**
+     * Day, as midnight UTC, on which this is the space's problem of the day. A day takes one problem.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Timestamp featured_on = 26;</code>
+     * @param \Google\Protobuf\Timestamp $var
+     * @return $this
+     */
+    public function setFeaturedOn($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
+        $this->featured_on = $var;
 
         return $this;
     }

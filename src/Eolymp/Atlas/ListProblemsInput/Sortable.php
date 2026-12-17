@@ -27,12 +27,17 @@ class Sortable
      * Generated from protobuf enum <code>DIFFICULTY_RATING = 3;</code>
      */
     const DIFFICULTY_RATING = 3;
+    /**
+     * Generated from protobuf enum <code>FEATURED_ON = 4;</code>
+     */
+    const FEATURED_ON = 4;
 
     private static $valueToName = [
         self::PBDEFAULT => 'DEFAULT',
         self::RECENT => 'RECENT',
         self::POPULAR => 'POPULAR',
         self::DIFFICULTY_RATING => 'DIFFICULTY_RATING',
+        self::FEATURED_ON => 'FEATURED_ON',
     ];
 
     public static function name($value)

@@ -53,6 +53,10 @@ class Filter extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionInt difficulty_rating = 10;</code>
      */
     private $difficulty_rating;
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionTimestamp featured_on = 11;</code>
+     */
+    private $featured_on;
 
     /**
      * Constructor.
@@ -70,6 +74,7 @@ class Filter extends \Google\Protobuf\Internal\Message
      *     @type array<\Eolymp\Wellknown\ExpressionFloat>|\Google\Protobuf\Internal\RepeatedField $score
      *     @type array<\Eolymp\Wellknown\ExpressionBool>|\Google\Protobuf\Internal\RepeatedField $is_bookmarked
      *     @type array<\Eolymp\Wellknown\ExpressionInt>|\Google\Protobuf\Internal\RepeatedField $difficulty_rating
+     *     @type array<\Eolymp\Wellknown\ExpressionTimestamp>|\Google\Protobuf\Internal\RepeatedField $featured_on
      * }
      */
     public function __construct($data = NULL) {
@@ -293,6 +298,28 @@ class Filter extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Eolymp\Wellknown\ExpressionInt::class);
         $this->difficulty_rating = $arr;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionTimestamp featured_on = 11;</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getFeaturedOn()
+    {
+        return $this->featured_on;
+    }
+
+    /**
+     * Generated from protobuf field <code>repeated .eolymp.wellknown.ExpressionTimestamp featured_on = 11;</code>
+     * @param array<\Eolymp\Wellknown\ExpressionTimestamp>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setFeaturedOn($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Eolymp\Wellknown\ExpressionTimestamp::class);
+        $this->featured_on = $arr;
 
         return $this;
     }
