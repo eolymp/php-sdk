@@ -14,11 +14,17 @@ use Google\Protobuf\Internal\GPBUtil;
 class Stats extends \Google\Protobuf\Internal\Message
 {
     /**
-     * how many days in a row member solved a problem
+     * how many problems of the day in a row member solved on their day
      *
      * Generated from protobuf field <code>int32 streak = 10;</code>
      */
     protected $streak = 0;
+    /**
+     * longest streak member ever had
+     *
+     * Generated from protobuf field <code>int32 best_streak = 11;</code>
+     */
+    protected $best_streak = 0;
     /**
      * how many problems has been solved ever
      *
@@ -45,7 +51,9 @@ class Stats extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type int $streak
-     *           how many days in a row member solved a problem
+     *           how many problems of the day in a row member solved on their day
+     *     @type int $best_streak
+     *           longest streak member ever had
      *     @type int $problems_solved
      *           how many problems has been solved ever
      *     @type int $submissions_accepted
@@ -60,7 +68,7 @@ class Stats extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * how many days in a row member solved a problem
+     * how many problems of the day in a row member solved on their day
      *
      * Generated from protobuf field <code>int32 streak = 10;</code>
      * @return int
@@ -71,7 +79,7 @@ class Stats extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * how many days in a row member solved a problem
+     * how many problems of the day in a row member solved on their day
      *
      * Generated from protobuf field <code>int32 streak = 10;</code>
      * @param int $var
@@ -81,6 +89,32 @@ class Stats extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt32($var);
         $this->streak = $var;
+
+        return $this;
+    }
+
+    /**
+     * longest streak member ever had
+     *
+     * Generated from protobuf field <code>int32 best_streak = 11;</code>
+     * @return int
+     */
+    public function getBestStreak()
+    {
+        return $this->best_streak;
+    }
+
+    /**
+     * longest streak member ever had
+     *
+     * Generated from protobuf field <code>int32 best_streak = 11;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setBestStreak($var)
+    {
+        GPBUtil::checkInt32($var);
+        $this->best_streak = $var;
 
         return $this;
     }
