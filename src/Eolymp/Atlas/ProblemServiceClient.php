@@ -144,6 +144,28 @@ class ProblemServiceClient {
     }
 
     /**
+     * DescribeFeaturedDay returns the problem of the day for a UTC day, with the caller's result on it and the
+     * members who solved it during that day. A day without a problem of the day is not found.
+     *
+     * @param DescribeFeaturedDayInput $input message
+     * @param array $context request parameters
+     *
+     * @return DescribeFeaturedDayOutput output message
+     */
+    public function DescribeFeaturedDay(DescribeFeaturedDayInput $input, array $context = [])
+    {
+        $path = "/featured-days/".rawurlencode($input->getDay());
+
+        // Cleanup URL parameters to avoid any ambiguity
+        $input->setDay("");
+
+        $context['name'] = "eolymp.atlas.ProblemService/DescribeFeaturedDay";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "GET", $this->url.$path, $input, DescribeFeaturedDayOutput::class, $context);
+    }
+
+    /**
      * AggregateProblems counts the problems ListProblems would return for the same filters, per group, in one call:
      * how many problems sit at each difficulty, for example. A problem with no value for a dimension falls into the
      * group with an empty value.
