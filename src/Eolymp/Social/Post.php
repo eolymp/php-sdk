@@ -48,7 +48,7 @@ class Post extends \Google\Protobuf\Internal\Message
      */
     protected $created_at = null;
     /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when to post it once published, empty to post right away"];</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when a scheduled post is posted, set by `publish_social_post`", (.eolymp.api.read_only) = true];</code>
      */
     protected $scheduled_at = null;
     /**
@@ -276,7 +276,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when to post it once published, empty to post right away"];</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when a scheduled post is posted, set by `publish_social_post`", (.eolymp.api.read_only) = true];</code>
      * @return \Google\Protobuf\Timestamp|null
      */
     public function getScheduledAt()
@@ -295,7 +295,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when to post it once published, empty to post right away"];</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 21 [(.eolymp.api.mcp_field_desc) = "when a scheduled post is posted, set by `publish_social_post`", (.eolymp.api.read_only) = true];</code>
      * @param \Google\Protobuf\Timestamp $var
      * @return $this
      */

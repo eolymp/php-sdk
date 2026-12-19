@@ -17,6 +17,10 @@ class PublishPostInput extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>string post_id = 1;</code>
      */
     protected $post_id = '';
+    /**
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 2 [(.eolymp.api.mcp_field_desc) = "when to post it, in the future; empty to post right away"];</code>
+     */
+    protected $scheduled_at = null;
 
     /**
      * Constructor.
@@ -25,6 +29,7 @@ class PublishPostInput extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type string $post_id
+     *     @type \Google\Protobuf\Timestamp $scheduled_at
      * }
      */
     public function __construct($data = NULL) {
@@ -50,6 +55,38 @@ class PublishPostInput extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->post_id = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 2 [(.eolymp.api.mcp_field_desc) = "when to post it, in the future; empty to post right away"];</code>
+     * @return \Google\Protobuf\Timestamp|null
+     */
+    public function getScheduledAt()
+    {
+        return $this->scheduled_at;
+    }
+
+    public function hasScheduledAt()
+    {
+        return isset($this->scheduled_at);
+    }
+
+    public function clearScheduledAt()
+    {
+        unset($this->scheduled_at);
+    }
+
+    /**
+     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 2 [(.eolymp.api.mcp_field_desc) = "when to post it, in the future; empty to post right away"];</code>
+     * @param \Google\Protobuf\Timestamp $var
+     * @return $this
+     */
+    public function setScheduledAt($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
+        $this->scheduled_at = $var;
 
         return $this;
     }

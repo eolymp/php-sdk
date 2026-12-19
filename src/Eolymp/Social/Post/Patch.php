@@ -32,16 +32,6 @@ class Patch extends \Google\Protobuf\Internal\Message
      */
     protected $unset_channel_ids = null;
     /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 5;</code>
-     */
-    protected $scheduled_at = null;
-    /**
-     * clears scheduled_at, which a nil timestamp cannot express
-     *
-     * Generated from protobuf field <code>optional bool unset_scheduled_at = 6;</code>
-     */
-    protected $unset_scheduled_at = null;
-    /**
      * Generated from protobuf field <code>optional string reference = 7;</code>
      */
     protected $reference = null;
@@ -57,9 +47,6 @@ class Patch extends \Google\Protobuf\Internal\Message
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $channel_ids
      *     @type bool $unset_channel_ids
      *           clears channel_ids, which an empty list cannot express
-     *     @type \Google\Protobuf\Timestamp $scheduled_at
-     *     @type bool $unset_scheduled_at
-     *           clears scheduled_at, which a nil timestamp cannot express
      *     @type string $reference
      * }
      */
@@ -186,74 +173,6 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->unset_channel_ids = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 5;</code>
-     * @return \Google\Protobuf\Timestamp|null
-     */
-    public function getScheduledAt()
-    {
-        return $this->scheduled_at;
-    }
-
-    public function hasScheduledAt()
-    {
-        return isset($this->scheduled_at);
-    }
-
-    public function clearScheduledAt()
-    {
-        unset($this->scheduled_at);
-    }
-
-    /**
-     * Generated from protobuf field <code>.google.protobuf.Timestamp scheduled_at = 5;</code>
-     * @param \Google\Protobuf\Timestamp $var
-     * @return $this
-     */
-    public function setScheduledAt($var)
-    {
-        GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
-        $this->scheduled_at = $var;
-
-        return $this;
-    }
-
-    /**
-     * clears scheduled_at, which a nil timestamp cannot express
-     *
-     * Generated from protobuf field <code>optional bool unset_scheduled_at = 6;</code>
-     * @return bool
-     */
-    public function getUnsetScheduledAt()
-    {
-        return isset($this->unset_scheduled_at) ? $this->unset_scheduled_at : false;
-    }
-
-    public function hasUnsetScheduledAt()
-    {
-        return isset($this->unset_scheduled_at);
-    }
-
-    public function clearUnsetScheduledAt()
-    {
-        unset($this->unset_scheduled_at);
-    }
-
-    /**
-     * clears scheduled_at, which a nil timestamp cannot express
-     *
-     * Generated from protobuf field <code>optional bool unset_scheduled_at = 6;</code>
-     * @param bool $var
-     * @return $this
-     */
-    public function setUnsetScheduledAt($var)
-    {
-        GPBUtil::checkBool($var);
-        $this->unset_scheduled_at = $var;
 
         return $this;
     }

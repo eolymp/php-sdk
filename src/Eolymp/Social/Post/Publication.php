@@ -41,6 +41,12 @@ class Publication extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.google.protobuf.Timestamp synced_at = 6;</code>
      */
     protected $synced_at = null;
+    /**
+     * type of the channel, e.g. DISCORD
+     *
+     * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
+     */
+    protected $kind = 0;
 
     /**
      * Constructor.
@@ -55,6 +61,8 @@ class Publication extends \Google\Protobuf\Internal\Message
      *     @type string $url
      *           link to the message in the channel
      *     @type \Google\Protobuf\Timestamp $synced_at
+     *     @type int $kind
+     *           type of the channel, e.g. DISCORD
      * }
      */
     public function __construct($data = NULL) {
@@ -204,6 +212,32 @@ class Publication extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
         $this->synced_at = $var;
+
+        return $this;
+    }
+
+    /**
+     * type of the channel, e.g. DISCORD
+     *
+     * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
+     * @return int
+     */
+    public function getKind()
+    {
+        return $this->kind;
+    }
+
+    /**
+     * type of the channel, e.g. DISCORD
+     *
+     * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setKind($var)
+    {
+        GPBUtil::checkEnum($var, \Eolymp\Social\Post\Publication\Kind::class);
+        $this->kind = $var;
 
         return $this;
     }
