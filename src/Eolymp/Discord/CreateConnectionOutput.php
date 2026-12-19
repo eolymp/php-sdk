@@ -9,9 +9,9 @@ use Google\Protobuf\Internal\RepeatedField;
 use Google\Protobuf\Internal\GPBUtil;
 
 /**
- * Generated from protobuf message <code>eolymp.discord.UpdateConnectionOutput</code>
+ * Generated from protobuf message <code>eolymp.discord.CreateConnectionOutput</code>
  */
-class UpdateConnectionOutput extends \Google\Protobuf\Internal\Message
+class CreateConnectionOutput extends \Google\Protobuf\Internal\Message
 {
 
     /**

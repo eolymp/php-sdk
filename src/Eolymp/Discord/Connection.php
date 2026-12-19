@@ -14,23 +14,13 @@ use Google\Protobuf\Internal\GPBUtil;
 class Connection extends \Google\Protobuf\Internal\Message
 {
     /**
-     * bot token is write-only and never returned
-     *
-     * Generated from protobuf field <code>bool token_set = 1 [(.eolymp.api.read_only) = true];</code>
-     */
-    protected $token_set = false;
-    /**
-     * Generated from protobuf field <code>string guild_id = 2;</code>
+     * Generated from protobuf field <code>string guild_id = 2 [(.eolymp.api.read_only) = true];</code>
      */
     protected $guild_id = '';
     /**
      * Generated from protobuf field <code>string guild_name = 3 [(.eolymp.api.read_only) = true];</code>
      */
     protected $guild_name = '';
-    /**
-     * Generated from protobuf field <code>string bot_username = 4 [(.eolymp.api.read_only) = true];</code>
-     */
-    protected $bot_username = '';
     /**
      * Generated from protobuf field <code>.google.protobuf.Timestamp connected_at = 20 [(.eolymp.api.read_only) = true];</code>
      */
@@ -42,11 +32,8 @@ class Connection extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type bool $token_set
-     *           bot token is write-only and never returned
      *     @type string $guild_id
      *     @type string $guild_name
-     *     @type string $bot_username
      *     @type \Google\Protobuf\Timestamp $connected_at
      * }
      */
@@ -56,33 +43,7 @@ class Connection extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * bot token is write-only and never returned
-     *
-     * Generated from protobuf field <code>bool token_set = 1 [(.eolymp.api.read_only) = true];</code>
-     * @return bool
-     */
-    public function getTokenSet()
-    {
-        return $this->token_set;
-    }
-
-    /**
-     * bot token is write-only and never returned
-     *
-     * Generated from protobuf field <code>bool token_set = 1 [(.eolymp.api.read_only) = true];</code>
-     * @param bool $var
-     * @return $this
-     */
-    public function setTokenSet($var)
-    {
-        GPBUtil::checkBool($var);
-        $this->token_set = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string guild_id = 2;</code>
+     * Generated from protobuf field <code>string guild_id = 2 [(.eolymp.api.read_only) = true];</code>
      * @return string
      */
     public function getGuildId()
@@ -91,7 +52,7 @@ class Connection extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string guild_id = 2;</code>
+     * Generated from protobuf field <code>string guild_id = 2 [(.eolymp.api.read_only) = true];</code>
      * @param string $var
      * @return $this
      */
@@ -121,28 +82,6 @@ class Connection extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->guild_name = $var;
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>string bot_username = 4 [(.eolymp.api.read_only) = true];</code>
-     * @return string
-     */
-    public function getBotUsername()
-    {
-        return $this->bot_username;
-    }
-
-    /**
-     * Generated from protobuf field <code>string bot_username = 4 [(.eolymp.api.read_only) = true];</code>
-     * @param string $var
-     * @return $this
-     */
-    public function setBotUsername($var)
-    {
-        GPBUtil::checkString($var, True);
-        $this->bot_username = $var;
 
         return $this;
     }

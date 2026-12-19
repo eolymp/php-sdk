@@ -39,19 +39,38 @@ class ConnectionServiceClient {
     }
 
     /**
-     * @param UpdateConnectionInput $input message
+     * AuthorizeConnection returns the Discord page where an admin adds the Eolymp bot to a server.
+     * Discord sends the admin back to the console with a code and the state, which go to CreateConnection.
+     *
+     * @param AuthorizeConnectionInput $input message
      * @param array $context request parameters
      *
-     * @return UpdateConnectionOutput output message
+     * @return AuthorizeConnectionOutput output message
      */
-    public function UpdateConnection(UpdateConnectionInput $input, array $context = [])
+    public function AuthorizeConnection(AuthorizeConnectionInput $input, array $context = [])
+    {
+        $path = "/discord/connection/authorize";
+
+        $context['name'] = "eolymp.discord.ConnectionService/AuthorizeConnection";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "POST", $this->url.$path, $input, AuthorizeConnectionOutput::class, $context);
+    }
+
+    /**
+     * @param CreateConnectionInput $input message
+     * @param array $context request parameters
+     *
+     * @return CreateConnectionOutput output message
+     */
+    public function CreateConnection(CreateConnectionInput $input, array $context = [])
     {
         $path = "/discord/connection";
 
-        $context['name'] = "eolymp.discord.ConnectionService/UpdateConnection";
+        $context['name'] = "eolymp.discord.ConnectionService/CreateConnection";
         $context['path'] = $path;
 
-        return call_user_func($this->invoker, "PUT", $this->url.$path, $input, UpdateConnectionOutput::class, $context);
+        return call_user_func($this->invoker, "POST", $this->url.$path, $input, CreateConnectionOutput::class, $context);
     }
 
     /**
