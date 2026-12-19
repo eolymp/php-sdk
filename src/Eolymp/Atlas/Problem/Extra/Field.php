@@ -27,12 +27,17 @@ class Field
      * Generated from protobuf enum <code>RATING_VALUE = 5 [(.eolymp.api.mcp_value_desc) = "include the calling member\'s own rating in rating.value"];</code>
      */
     const RATING_VALUE = 5;
+    /**
+     * Generated from protobuf enum <code>BOOKMARK = 6 [(.eolymp.api.mcp_value_desc) = "include whether the calling member bookmarked the problem in bookmark"];</code>
+     */
+    const BOOKMARK = 6;
 
     private static $valueToName = [
         self::UNKNOWN_EXTRA => 'UNKNOWN_EXTRA',
         self::CONTENT_VALUE => 'CONTENT_VALUE',
         self::CONTENT_RENDER => 'CONTENT_RENDER',
         self::RATING_VALUE => 'RATING_VALUE',
+        self::BOOKMARK => 'BOOKMARK',
     ];
 
     public static function name($value)

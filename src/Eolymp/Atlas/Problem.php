@@ -146,6 +146,13 @@ class Problem extends \Google\Protobuf\Internal\Message
      */
     protected $rating = null;
     /**
+     * The calling member bookmarked the problem, see BookmarkService. Only filled in when requested with the
+     * BOOKMARK extra.
+     *
+     * Generated from protobuf field <code>bool bookmark = 53 [(.eolymp.api.read_only) = true];</code>
+     */
+    protected $bookmark = false;
+    /**
      * Difficulty from 0 (very easy) to 5 (very hard)
      *
      * Generated from protobuf field <code>uint32 difficulty = 21;</code>
@@ -225,6 +232,9 @@ class Problem extends \Google\Protobuf\Internal\Message
      *     @type int $submissions_accepted
      *     @type \Eolymp\Atlas\Problem\Rating $rating
      *           How members rated the problem.
+     *     @type bool $bookmark
+     *           The calling member bookmarked the problem, see BookmarkService. Only filled in when requested with the
+     *           BOOKMARK extra.
      *     @type int $difficulty
      *           Difficulty from 0 (very easy) to 5 (very hard)
      *     @type int $difficulty_rating
@@ -855,6 +865,34 @@ class Problem extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Eolymp\Atlas\Problem\Rating::class);
         $this->rating = $var;
+
+        return $this;
+    }
+
+    /**
+     * The calling member bookmarked the problem, see BookmarkService. Only filled in when requested with the
+     * BOOKMARK extra.
+     *
+     * Generated from protobuf field <code>bool bookmark = 53 [(.eolymp.api.read_only) = true];</code>
+     * @return bool
+     */
+    public function getBookmark()
+    {
+        return $this->bookmark;
+    }
+
+    /**
+     * The calling member bookmarked the problem, see BookmarkService. Only filled in when requested with the
+     * BOOKMARK extra.
+     *
+     * Generated from protobuf field <code>bool bookmark = 53 [(.eolymp.api.read_only) = true];</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setBookmark($var)
+    {
+        GPBUtil::checkBool($var);
+        $this->bookmark = $var;
 
         return $this;
     }
