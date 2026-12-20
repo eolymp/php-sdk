@@ -42,7 +42,7 @@ class Publication extends \Google\Protobuf\Internal\Message
      */
     protected $synced_at = null;
     /**
-     * type of the channel, e.g. DISCORD
+     * type of the channel, e.g. DISCORD or TELEGRAM
      *
      * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
      */
@@ -62,7 +62,7 @@ class Publication extends \Google\Protobuf\Internal\Message
      *           link to the message in the channel
      *     @type \Google\Protobuf\Timestamp $synced_at
      *     @type int $kind
-     *           type of the channel, e.g. DISCORD
+     *           type of the channel, e.g. DISCORD or TELEGRAM
      * }
      */
     public function __construct($data = NULL) {
@@ -217,7 +217,7 @@ class Publication extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * type of the channel, e.g. DISCORD
+     * type of the channel, e.g. DISCORD or TELEGRAM
      *
      * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
      * @return int
@@ -228,7 +228,7 @@ class Publication extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * type of the channel, e.g. DISCORD
+     * type of the channel, e.g. DISCORD or TELEGRAM
      *
      * Generated from protobuf field <code>.eolymp.social.Post.Publication.Kind kind = 7;</code>
      * @param int $var

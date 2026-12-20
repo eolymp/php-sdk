@@ -21,6 +21,10 @@ class Patch extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.eolymp.social.Channel.Discord discord = 10;</code>
      */
     protected $discord = null;
+    /**
+     * Generated from protobuf field <code>.eolymp.social.Channel.Telegram telegram = 11;</code>
+     */
+    protected $telegram = null;
 
     /**
      * Constructor.
@@ -30,6 +34,7 @@ class Patch extends \Google\Protobuf\Internal\Message
      *
      *     @type string $name
      *     @type \Eolymp\Social\Channel\Discord $discord
+     *     @type \Eolymp\Social\Channel\Telegram $telegram
      * }
      */
     public function __construct($data = NULL) {
@@ -97,6 +102,38 @@ class Patch extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Eolymp\Social\Channel\Discord::class);
         $this->discord = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.eolymp.social.Channel.Telegram telegram = 11;</code>
+     * @return \Eolymp\Social\Channel\Telegram|null
+     */
+    public function getTelegram()
+    {
+        return $this->telegram;
+    }
+
+    public function hasTelegram()
+    {
+        return isset($this->telegram);
+    }
+
+    public function clearTelegram()
+    {
+        unset($this->telegram);
+    }
+
+    /**
+     * Generated from protobuf field <code>.eolymp.social.Channel.Telegram telegram = 11;</code>
+     * @param \Eolymp\Social\Channel\Telegram $var
+     * @return $this
+     */
+    public function setTelegram($var)
+    {
+        GPBUtil::checkMessage($var, \Eolymp\Social\Channel\Telegram::class);
+        $this->telegram = $var;
 
         return $this;
     }

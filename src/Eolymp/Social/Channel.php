@@ -36,6 +36,7 @@ class Channel extends \Google\Protobuf\Internal\Message
      *     @type string $id
      *     @type string $name
      *     @type \Eolymp\Social\Channel\Discord $discord
+     *     @type \Eolymp\Social\Channel\Telegram $telegram
      *     @type \Google\Protobuf\Timestamp $created_at
      * }
      */
@@ -111,6 +112,33 @@ class Channel extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Eolymp\Social\Channel\Discord::class);
         $this->writeOneof(10, $var);
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.eolymp.social.Channel.Telegram telegram = 11;</code>
+     * @return \Eolymp\Social\Channel\Telegram|null
+     */
+    public function getTelegram()
+    {
+        return $this->readOneof(11);
+    }
+
+    public function hasTelegram()
+    {
+        return $this->hasOneof(11);
+    }
+
+    /**
+     * Generated from protobuf field <code>.eolymp.social.Channel.Telegram telegram = 11;</code>
+     * @param \Eolymp\Social\Channel\Telegram $var
+     * @return $this
+     */
+    public function setTelegram($var)
+    {
+        GPBUtil::checkMessage($var, \Eolymp\Social\Channel\Telegram::class);
+        $this->writeOneof(11, $var);
 
         return $this;
     }

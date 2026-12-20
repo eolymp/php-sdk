@@ -19,10 +19,15 @@ class Kind
      * Generated from protobuf enum <code>DISCORD = 1;</code>
      */
     const DISCORD = 1;
+    /**
+     * Generated from protobuf enum <code>TELEGRAM = 2;</code>
+     */
+    const TELEGRAM = 2;
 
     private static $valueToName = [
         self::UNKNOWN_KIND => 'UNKNOWN_KIND',
         self::DISCORD => 'DISCORD',
+        self::TELEGRAM => 'TELEGRAM',
     ];
 
     public static function name($value)
