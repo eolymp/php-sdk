@@ -20,11 +20,11 @@ class Post extends \Google\Protobuf\Internal\Message
      */
     protected $id = '';
     /**
-     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "short headline, shown as the title of the post"];</code>
+     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "name of the post for admins, never posted to the channels; put the headline in `content`"];</code>
      */
     protected $title = '';
     /**
-     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "body of the post, keep it short: a few paragraphs at most"];</code>
+     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "what is posted to the channels as a plain message, at most 2000 characters; keep it to a few paragraphs"];</code>
      */
     protected $content = null;
     /**
@@ -102,7 +102,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "short headline, shown as the title of the post"];</code>
+     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "name of the post for admins, never posted to the channels; put the headline in `content`"];</code>
      * @return string
      */
     public function getTitle()
@@ -111,7 +111,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "short headline, shown as the title of the post"];</code>
+     * Generated from protobuf field <code>string title = 2 [(.eolymp.api.mcp_field_desc) = "name of the post for admins, never posted to the channels; put the headline in `content`"];</code>
      * @param string $var
      * @return $this
      */
@@ -124,7 +124,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "body of the post, keep it short: a few paragraphs at most"];</code>
+     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "what is posted to the channels as a plain message, at most 2000 characters; keep it to a few paragraphs"];</code>
      * @return \Eolymp\Ecm\Content|null
      */
     public function getContent()
@@ -143,7 +143,7 @@ class Post extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "body of the post, keep it short: a few paragraphs at most"];</code>
+     * Generated from protobuf field <code>.eolymp.ecm.Content content = 3 [(.eolymp.api.mcp_field_desc) = "what is posted to the channels as a plain message, at most 2000 characters; keep it to a few paragraphs"];</code>
      * @param \Eolymp\Ecm\Content $var
      * @return $this
      */
