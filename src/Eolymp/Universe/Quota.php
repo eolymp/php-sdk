@@ -253,6 +253,12 @@ class Quota extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool contest_checklist = 35;</code>
      */
     protected $contest_checklist = false;
+    /**
+     * battle quota and features
+     *
+     * Generated from protobuf field <code>uint32 participants_per_battle = 230;</code>
+     */
+    protected $participants_per_battle = 0;
 
     /**
      * Constructor.
@@ -336,6 +342,8 @@ class Quota extends \Google\Protobuf\Internal\Message
      *           record participants' screen and camera in proctored contests
      *     @type bool $contest_checklist
      *           let contests ask participants to confirm a checklist before taking part
+     *     @type int $participants_per_battle
+     *           battle quota and features
      * }
      */
     public function __construct($data = NULL) {
@@ -1435,6 +1443,32 @@ class Quota extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkBool($var);
         $this->contest_checklist = $var;
+
+        return $this;
+    }
+
+    /**
+     * battle quota and features
+     *
+     * Generated from protobuf field <code>uint32 participants_per_battle = 230;</code>
+     * @return int
+     */
+    public function getParticipantsPerBattle()
+    {
+        return $this->participants_per_battle;
+    }
+
+    /**
+     * battle quota and features
+     *
+     * Generated from protobuf field <code>uint32 participants_per_battle = 230;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setParticipantsPerBattle($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->participants_per_battle = $var;
 
         return $this;
     }

@@ -16,8 +16,8 @@ class Quota
         }
         $pool->internalAddGeneratedFile(
             '
-²
-eolymp/universe/quota.protoeolymp.universe"Ä
+Ô
+eolymp/universe/quota.protoeolymp.universe"æ
 
 Quota
 permissions_per_space (
@@ -65,7 +65,8 @@ class Quota
 unofficial_participants (
 
 proctoring" (
-contest_checklist# (JJB3Z1github.com/eolymp/go-sdk/eolymp/universe;universebproto3'
+contest_checklist# ( 
+participants_per_battleæ (JJB3Z1github.com/eolymp/go-sdk/eolymp/universe;universebproto3'
         , true);
 
         static::$is_initialized = true;

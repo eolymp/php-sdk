@@ -47,6 +47,10 @@ class Feature
      * Generated from protobuf enum <code>PROCTORING = 8 [(.eolymp.api.mcp_value_ignore) = true];</code>
      */
     const PROCTORING = 8;
+    /**
+     * Generated from protobuf enum <code>BATTLES = 10 [(.eolymp.api.mcp_value_ignore) = true];</code>
+     */
+    const BATTLES = 10;
 
     private static $valueToName = [
         self::UNKNOWN_FEATURE => 'UNKNOWN_FEATURE',
@@ -58,6 +62,7 @@ class Feature
         self::TEMPLATE_GENERATOR => 'TEMPLATE_GENERATOR',
         self::ACHIEVEMENTS => 'ACHIEVEMENTS',
         self::PROCTORING => 'PROCTORING',
+        self::BATTLES => 'BATTLES',
     ];
 
     public static function name($value)
