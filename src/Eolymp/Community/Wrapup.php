@@ -40,7 +40,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      */
     private $daily_solved;
     /**
-     * submissions by hour of the day in UTC, returned only to the member
+     * submissions by hour of the day in UTC
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      */
@@ -102,7 +102,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $daily_solved
      *           problems solved on each day of the year, starting on January 1, in UTC
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $hourly_submissions
-     *           submissions by hour of the day in UTC, returned only to the member
+     *           submissions by hour of the day in UTC
      *     @type \Eolymp\Community\Wrapup\FirstProblem $first_problem
      *     @type \Eolymp\Community\Wrapup\HardWon $hard_won
      *     @type \Eolymp\Community\Wrapup\Unsolved $unsolved
@@ -242,7 +242,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * submissions by hour of the day in UTC, returned only to the member
+     * submissions by hour of the day in UTC
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -253,7 +253,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * submissions by hour of the day in UTC, returned only to the member
+     * submissions by hour of the day in UTC
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      * @param array<int>|\Google\Protobuf\Internal\RepeatedField $var

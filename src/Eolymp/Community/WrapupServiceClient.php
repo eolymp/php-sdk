@@ -30,8 +30,7 @@ class WrapupServiceClient {
 
     /**
      * DescribeWrapup returns the member's most recent wrap-up, or not found when there is none. It is
-     * visible to everyone who can see the member, except for the hours of the day the member is active at,
-     * which are returned only to the member.
+     * visible to everyone who can see the member.
      *
      * @param DescribeWrapupInput $input message
      * @param array $context request parameters
