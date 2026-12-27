@@ -24,6 +24,12 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      */
     protected $year = 0;
     /**
+     * timezone the days and hours are counted in, eg. "Europe/Kyiv", UTC when empty
+     *
+     * Generated from protobuf field <code>string timezone = 3;</code>
+     */
+    protected $timezone = '';
+    /**
      * Generated from protobuf field <code>int32 submissions = 10;</code>
      */
     protected $submissions = 0;
@@ -34,13 +40,13 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      */
     protected $solved = 0;
     /**
-     * problems solved on each day of the year, starting on January 1, in UTC
+     * problems solved on each day of the year, starting on January 1
      *
      * Generated from protobuf field <code>repeated int32 daily_solved = 12;</code>
      */
     private $daily_solved;
     /**
-     * submissions by hour of the day in UTC
+     * submissions by hour of the day
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      */
@@ -96,13 +102,15 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      *
      *     @type string $member_id
      *     @type int $year
+     *     @type string $timezone
+     *           timezone the days and hours are counted in, eg. "Europe/Kyiv", UTC when empty
      *     @type int $submissions
      *     @type int $solved
      *           problems solved
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $daily_solved
-     *           problems solved on each day of the year, starting on January 1, in UTC
+     *           problems solved on each day of the year, starting on January 1
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $hourly_submissions
-     *           submissions by hour of the day in UTC
+     *           submissions by hour of the day
      *     @type \Eolymp\Community\Wrapup\FirstProblem $first_problem
      *     @type \Eolymp\Community\Wrapup\HardWon $hard_won
      *     @type \Eolymp\Community\Wrapup\Unsolved $unsolved
@@ -168,6 +176,32 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * timezone the days and hours are counted in, eg. "Europe/Kyiv", UTC when empty
+     *
+     * Generated from protobuf field <code>string timezone = 3;</code>
+     * @return string
+     */
+    public function getTimezone()
+    {
+        return $this->timezone;
+    }
+
+    /**
+     * timezone the days and hours are counted in, eg. "Europe/Kyiv", UTC when empty
+     *
+     * Generated from protobuf field <code>string timezone = 3;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setTimezone($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->timezone = $var;
+
+        return $this;
+    }
+
+    /**
      * Generated from protobuf field <code>int32 submissions = 10;</code>
      * @return int
      */
@@ -216,7 +250,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * problems solved on each day of the year, starting on January 1, in UTC
+     * problems solved on each day of the year, starting on January 1
      *
      * Generated from protobuf field <code>repeated int32 daily_solved = 12;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -227,7 +261,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * problems solved on each day of the year, starting on January 1, in UTC
+     * problems solved on each day of the year, starting on January 1
      *
      * Generated from protobuf field <code>repeated int32 daily_solved = 12;</code>
      * @param array<int>|\Google\Protobuf\Internal\RepeatedField $var
@@ -242,7 +276,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * submissions by hour of the day in UTC
+     * submissions by hour of the day
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -253,7 +287,7 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * submissions by hour of the day in UTC
+     * submissions by hour of the day
      *
      * Generated from protobuf field <code>repeated int32 hourly_submissions = 13;</code>
      * @param array<int>|\Google\Protobuf\Internal\RepeatedField $var
