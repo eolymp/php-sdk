@@ -26,6 +26,12 @@ class Stats extends \Google\Protobuf\Internal\Message
      */
     protected $best_streak = 0;
     /**
+     * how many problems of the day member can miss without losing the streak
+     *
+     * Generated from protobuf field <code>int32 streak_skips = 12;</code>
+     */
+    protected $streak_skips = 0;
+    /**
      * how many problems has been solved ever
      *
      * Generated from protobuf field <code>int32 problems_solved = 20;</code>
@@ -54,6 +60,8 @@ class Stats extends \Google\Protobuf\Internal\Message
      *           how many problems of the day in a row member solved on their day
      *     @type int $best_streak
      *           longest streak member ever had
+     *     @type int $streak_skips
+     *           how many problems of the day member can miss without losing the streak
      *     @type int $problems_solved
      *           how many problems has been solved ever
      *     @type int $submissions_accepted
@@ -115,6 +123,32 @@ class Stats extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkInt32($var);
         $this->best_streak = $var;
+
+        return $this;
+    }
+
+    /**
+     * how many problems of the day member can miss without losing the streak
+     *
+     * Generated from protobuf field <code>int32 streak_skips = 12;</code>
+     * @return int
+     */
+    public function getStreakSkips()
+    {
+        return $this->streak_skips;
+    }
+
+    /**
+     * how many problems of the day member can miss without losing the streak
+     *
+     * Generated from protobuf field <code>int32 streak_skips = 12;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setStreakSkips($var)
+    {
+        GPBUtil::checkInt32($var);
+        $this->streak_skips = $var;
 
         return $this;
     }

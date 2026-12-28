@@ -10,7 +10,9 @@ use Google\Protobuf\Internal\GPBUtil;
 
 /**
  * Streak counts the problems of the day a member solved on their day, in a row. Days without a problem of the
- * day are skipped, so they neither extend nor break it.
+ * day do not count, so they neither extend nor break it.
+ * A member earns a skip when the streak reaches 3, 7 and 15, and then at every multiple of 30. A featured day that
+ * passes unsolved uses up one skip and leaves the streak as it was; without a skip the streak ends.
  *
  * Generated from protobuf message <code>eolymp.atlas.Streak</code>
  */
@@ -21,7 +23,7 @@ class Streak extends \Google\Protobuf\Internal\Message
      */
     protected $member_id = '';
     /**
-     * problems of the day solved in a row, zero once a featured day passes unsolved
+     * problems of the day solved in a row, zero once a featured day passes unsolved with no skip left
      *
      * Generated from protobuf field <code>uint32 current = 2;</code>
      */
@@ -33,11 +35,17 @@ class Streak extends \Google\Protobuf\Internal\Message
      */
     protected $best = 0;
     /**
-     * last day, as midnight UTC, that extended the streak
+     * last day, as midnight UTC, that extended the streak or was covered by a skip
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_day = 4;</code>
      */
     protected $last_day = null;
+    /**
+     * skips the member has left
+     *
+     * Generated from protobuf field <code>uint32 skips = 5;</code>
+     */
+    protected $skips = 0;
 
     /**
      * Constructor.
@@ -47,11 +55,13 @@ class Streak extends \Google\Protobuf\Internal\Message
      *
      *     @type string $member_id
      *     @type int $current
-     *           problems of the day solved in a row, zero once a featured day passes unsolved
+     *           problems of the day solved in a row, zero once a featured day passes unsolved with no skip left
      *     @type int $best
      *           longest streak the member ever had
      *     @type \Google\Protobuf\Timestamp $last_day
-     *           last day, as midnight UTC, that extended the streak
+     *           last day, as midnight UTC, that extended the streak or was covered by a skip
+     *     @type int $skips
+     *           skips the member has left
      * }
      */
     public function __construct($data = NULL) {
@@ -82,7 +92,7 @@ class Streak extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * problems of the day solved in a row, zero once a featured day passes unsolved
+     * problems of the day solved in a row, zero once a featured day passes unsolved with no skip left
      *
      * Generated from protobuf field <code>uint32 current = 2;</code>
      * @return int
@@ -93,7 +103,7 @@ class Streak extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * problems of the day solved in a row, zero once a featured day passes unsolved
+     * problems of the day solved in a row, zero once a featured day passes unsolved with no skip left
      *
      * Generated from protobuf field <code>uint32 current = 2;</code>
      * @param int $var
@@ -134,7 +144,7 @@ class Streak extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * last day, as midnight UTC, that extended the streak
+     * last day, as midnight UTC, that extended the streak or was covered by a skip
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_day = 4;</code>
      * @return \Google\Protobuf\Timestamp|null
@@ -155,7 +165,7 @@ class Streak extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * last day, as midnight UTC, that extended the streak
+     * last day, as midnight UTC, that extended the streak or was covered by a skip
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_day = 4;</code>
      * @param \Google\Protobuf\Timestamp $var
@@ -165,6 +175,32 @@ class Streak extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Google\Protobuf\Timestamp::class);
         $this->last_day = $var;
+
+        return $this;
+    }
+
+    /**
+     * skips the member has left
+     *
+     * Generated from protobuf field <code>uint32 skips = 5;</code>
+     * @return int
+     */
+    public function getSkips()
+    {
+        return $this->skips;
+    }
+
+    /**
+     * skips the member has left
+     *
+     * Generated from protobuf field <code>uint32 skips = 5;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setSkips($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->skips = $var;
 
         return $this;
     }

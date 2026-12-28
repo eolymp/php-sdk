@@ -17,13 +17,14 @@ class ScoringStreak
         \GPBMetadata\Google\Protobuf\Timestamp::initOnce();
         $pool->internalAddGeneratedFile(
             '
-Ò
-!eolymp/atlas/scoring_streak.protoeolymp.atlas"h
+á
+!eolymp/atlas/scoring_streak.protoeolymp.atlas"w
 Streak
 	member_id (	
 current (
 best (,
-last_day (2.google.protobuf.TimestampB-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasbproto3'
+last_day (2.google.protobuf.Timestamp
+skips (B-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasbproto3'
         , true);
 
         static::$is_initialized = true;
