@@ -24,7 +24,6 @@ class Fact extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Eolymp\Community\Wrapup\Fact\Medals $medals
-     *     @type \Eolymp\Community\Wrapup\Fact\TopSolver $top_solver
      *     @type \Eolymp\Community\Wrapup\Fact\HardProblem $hard_problem
      *     @type \Eolymp\Community\Wrapup\Fact\RareProblem $rare_problem
      *     @type \Eolymp\Community\Wrapup\Fact\Comeback $comeback
@@ -59,33 +58,6 @@ class Fact extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Eolymp\Community\Wrapup\Fact\Medals::class);
         $this->writeOneof(1, $var);
-
-        return $this;
-    }
-
-    /**
-     * Generated from protobuf field <code>.eolymp.community.Wrapup.Fact.TopSolver top_solver = 2;</code>
-     * @return \Eolymp\Community\Wrapup\Fact\TopSolver|null
-     */
-    public function getTopSolver()
-    {
-        return $this->readOneof(2);
-    }
-
-    public function hasTopSolver()
-    {
-        return $this->hasOneof(2);
-    }
-
-    /**
-     * Generated from protobuf field <code>.eolymp.community.Wrapup.Fact.TopSolver top_solver = 2;</code>
-     * @param \Eolymp\Community\Wrapup\Fact\TopSolver $var
-     * @return $this
-     */
-    public function setTopSolver($var)
-    {
-        GPBUtil::checkMessage($var, \Eolymp\Community\Wrapup\Fact\TopSolver::class);
-        $this->writeOneof(2, $var);
 
         return $this;
     }

@@ -52,6 +52,12 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      */
     private $hourly_submissions;
     /**
+     * set when the member is in the top 10%
+     *
+     * Generated from protobuf field <code>.eolymp.community.Wrapup.Standing standing = 14;</code>
+     */
+    protected $standing = null;
+    /**
      * Generated from protobuf field <code>.eolymp.community.Wrapup.FirstProblem first_problem = 20;</code>
      */
     protected $first_problem = null;
@@ -111,6 +117,8 @@ class Wrapup extends \Google\Protobuf\Internal\Message
      *           problems solved on each day of the year, starting on January 1
      *     @type array<int>|\Google\Protobuf\Internal\RepeatedField $hourly_submissions
      *           submissions by hour of the day
+     *     @type \Eolymp\Community\Wrapup\Standing $standing
+     *           set when the member is in the top 10%
      *     @type \Eolymp\Community\Wrapup\FirstProblem $first_problem
      *     @type \Eolymp\Community\Wrapup\HardWon $hard_won
      *     @type \Eolymp\Community\Wrapup\Unsolved $unsolved
@@ -297,6 +305,42 @@ class Wrapup extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::INT32);
         $this->hourly_submissions = $arr;
+
+        return $this;
+    }
+
+    /**
+     * set when the member is in the top 10%
+     *
+     * Generated from protobuf field <code>.eolymp.community.Wrapup.Standing standing = 14;</code>
+     * @return \Eolymp\Community\Wrapup\Standing|null
+     */
+    public function getStanding()
+    {
+        return $this->standing;
+    }
+
+    public function hasStanding()
+    {
+        return isset($this->standing);
+    }
+
+    public function clearStanding()
+    {
+        unset($this->standing);
+    }
+
+    /**
+     * set when the member is in the top 10%
+     *
+     * Generated from protobuf field <code>.eolymp.community.Wrapup.Standing standing = 14;</code>
+     * @param \Eolymp\Community\Wrapup\Standing $var
+     * @return $this
+     */
+    public function setStanding($var)
+    {
+        GPBUtil::checkMessage($var, \Eolymp\Community\Wrapup\Standing::class);
+        $this->standing = $var;
 
         return $this;
     }
