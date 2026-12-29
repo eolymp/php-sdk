@@ -5,12 +5,12 @@
 namespace Eolymp\Atlas;
 
     /**
-     * ScoringService reports scoring data for a single problem: how far a member has got on it, and how the
-     * problem turns a submission's resource usage into a grade.
+     * ScoringService reports scoring data: how far a member has got on a problem, how the problem turns a
+     * submission's resource usage into a grade, and the member's problem of the day streak.
      *
-     * A call takes its problem from `problem_id`, or from the problem url when the field is empty.
+     * A call about a problem takes it from `problem_id`, or from the problem url when the field is empty.
      *
-     * Both methods are read-only and report what has already been recorded — they never retest or recompute a
+     * All methods are read-only and report what has already been recorded — they never retest or recompute a
      * score. A member score covers the problem as a whole rather than an individual submission; per-submission
      * results come from SubmissionService instead.
      */
@@ -53,6 +53,28 @@ class ScoringServiceClient {
         $context['path'] = $path;
 
         return call_user_func($this->invoker, "GET", $this->url.$path, $input, DescribeScoreOutput::class, $context);
+    }
+
+    /**
+     * DescribeStreak returns the member's problem of the day streak as it is now, with the skips they have left.
+     * A member who never solved a problem of the day is not an error: the response simply comes back empty.
+     *
+     * @param DescribeStreakInput $input message
+     * @param array $context request parameters
+     *
+     * @return DescribeStreakOutput output message
+     */
+    public function DescribeStreak(DescribeStreakInput $input, array $context = [])
+    {
+        $path = "/members/".rawurlencode($input->getMemberId())."/streak";
+
+        // Cleanup URL parameters to avoid any ambiguity
+        $input->setMemberId("");
+
+        $context['name'] = "eolymp.atlas.ScoringService/DescribeStreak";
+        $context['path'] = $path;
+
+        return call_user_func($this->invoker, "GET", $this->url.$path, $input, DescribeStreakOutput::class, $context);
     }
 
     /**
